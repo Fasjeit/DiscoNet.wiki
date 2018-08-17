@@ -68,7 +68,8 @@ Methods
 | --- | --- | --- | 
 | `Object` | Clone() | Get copy of the DiscoHash in its current state. | 
 | `Byte[]` | Sum() | Reads more output from the hash; reading affects the hash's state | 
-| `Int32` | Write(`Byte[]` inputData) | Write absorbs more data into the hash's state. | 
+| `Int32` | Write(`Byte[]` inputData) | Write absorbs more data into the hash's state.  This function is usually called to hash contigous chunks  of data. For structured data please refer to WriteTuple | 
+| `Int32` | WriteTuple(`Byte[]` inputData) | Absorbs more data to hash in a non-ambigious way. This means that data absorbed  via this function is separated from the data surrounding it. Use this function instead of Write  to hash structured data. | 
 
 
 ## `Symmetric`
@@ -78,6 +79,19 @@ Symmectic suite
 public static class DiscoNet.Noise.Symmetric
 
 ```
+
+Static Fields
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Int32` | HashSize | Hash size, bytes | 
+| `Int32` | KeySize | Symmetric key size, bytes | 
+| `Int32` | MinimumCiphertextSize | Minimum size of ciphertexts, bytes | 
+| `Int32` | NonceSize | Nonce size, bytes | 
+| `Int32` | PskKeySize | Pre shared key size, bytes | 
+| `Int32` | SecurityParameter | Symmetric security parameter, bits | 
+| `Int32` | TagSize | Tag size, bytes | 
+
 
 Static Methods
 

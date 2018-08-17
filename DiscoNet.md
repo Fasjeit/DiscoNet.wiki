@@ -10,7 +10,7 @@ Fields
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Boolean` | HalfDuplex | By default a noise protocol is full-duplex, meaning that both the client  and the server can write on the channel at the same time. Setting this value  to true will require the peers to write and read in turns. If this requirement  is not respected by the application, the consequences could be catastrophic | 
+| `Boolean` | HalfDuplex | The peers to write and read in turns.  By default a noise protocol is full-duplex, meaning that both the client  and the server can write on the channel at the same time. If this requirement  is not respected by the application, the consequences could be catastrophic | 
 | `KeyPair` | KeyPair | The current peer's keyPair | 
 | `Byte[]` | PreSharedKey | A pre-shared key for handshake patterns including a `psk` token | 
 | `Byte[]` | Prologue | Any messages that the client and the server previously exchanged in clear | 
@@ -22,7 +22,7 @@ Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `NoiseHandshakeType` | HandshakePattern | the type of Noise protocol that the client and the server will go through | 
+| `NoiseHandshakeType` | HandshakePattern | The type of Noise protocol that the client and the server will go through | 
 | `PublicKeyVerifierDeligate` | PublicKeyVerifier | Public key verifier Delegate method | 
 
 

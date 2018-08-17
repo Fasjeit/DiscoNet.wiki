@@ -16,6 +16,7 @@ Static Methods
 | `KeyPair` | GenerateAndSaveDiscoKeyPair(`String` fileName) | Generate a disco key pair (X25519 key pair)  and save it to a file in hexadecimal form. | 
 | `void` | GenerateAndSaveDiscoRootKeyPair(`String` discoRootPrivateKeyFile, `String` discoRootPublicKeyFile) | Generate an ed25519 root key pair and save the private and public parts in different files. | 
 | `HandshakeState` | InitializeDisco(`NoiseHandshakeType` handshakeType, `Boolean` initiator, `Byte[]` prologue, `KeyPair` s, `KeyPair` e, `KeyPair` rs, `KeyPair` re) | Disco peer initialization | 
+| `Listener` | Listen(`IPAddress` address, `Config` config, `Int32` port = 1800) | Listen for Disco client connections | 
 | `Listener` | Listen(`String` address, `Config` config, `Int32` port = 1800) | Listen for Disco client connections | 
 | `KeyPair` | LoadDiscoKeyPair(`String` fileName) | Load Dico keypair from file | 
 | `Byte[]` | LoadDiscoRootPrivateKey(`String` discoRootPrivaeKeyFile) | Load private root key from file | 
@@ -27,6 +28,7 @@ Static Methods
 Represents a secured connection
 ```csharp
 public class DiscoNet.Net.Connection
+    : IDisposable
 
 ```
 
@@ -34,8 +36,9 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Int32` | Read(`Byte[]` data, `Exception&` exeption) | Read data from connection | 
-| `Int32` | Write(`Byte[]` data, `Exception&` exeption) | Write data to connection | 
+| `void` | Dispose() | Dispose connection | 
+| `Int32` | Read(`Byte[]` data, `Int32` offset, `Int32` count) | Read data from connection | 
+| `Int32` | Write(`Byte[]` data, `Int32` offset, `Int32` count) | Write data to connection | 
 
 
 ## `Listener`
@@ -52,7 +55,7 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Connection` | Accept() | Accept disco connection | 
-| `void` | Dispose() |  | 
+| `void` | Dispose() | Dispose connection | 
 | `void` | Start() | Start listening for clients | 
 | `void` | Stop() | Stop listening for clients | 
 
